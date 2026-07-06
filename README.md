@@ -16,10 +16,19 @@ The ring appears automatically when Claude Desktop is open and disappears when y
 
 - macOS 12+
 - [Claude Desktop](https://claude.ai/download) installed and logged in
-- Python 3.9 from Xcode Command Line Tools — if not installed yet, run:
+- Swift toolchain from Xcode Command Line Tools — if not installed yet, run:
   ```bash
   xcode-select --install
   ```
+- `zstd` (used to decode Claude Desktop's cache), via [Homebrew](https://brew.sh):
+  ```bash
+  brew install zstd
+  ```
+
+> **Note:** As of v2 this is a **native Swift app** (no Python, no runtime
+> dependencies). It builds to `Claude Token Ring.app` and runs as a sandbox-free
+> LSUIElement menu bar app — ~45 MB RAM and effectively zero idle CPU. The
+> previous Python implementation is preserved under `python_legacy/`.
 
 ## Install
 
@@ -29,7 +38,7 @@ Paste this into Terminal — no GitHub account or Git needed:
 curl -fsSL https://raw.githubusercontent.com/marcz-02/claude-usage-bar/main/setup.sh | bash
 ```
 
-The script installs Python dependencies and registers a LaunchAgent so the ring starts automatically whenever Claude Desktop is open.
+The script builds the native app and registers a LaunchAgent so the ring starts automatically whenever Claude Desktop is open.
 
 **First run:** macOS will show a Keychain prompt for **"Claude Safe Storage"** — click **Always Allow**. This is needed to read Claude Desktop's session cookie for direct usage lookups.
 

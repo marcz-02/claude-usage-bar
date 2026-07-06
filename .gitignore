@@ -10,4 +10,8 @@ claude_ring_icons/
 .claude_token_ring_*.json
 .claude_token_ring_*.jsonl
 
+# Swift build artifacts and generated bundle
+.build/
+Claude Token Ring.app/
+
 CLAUDE.md

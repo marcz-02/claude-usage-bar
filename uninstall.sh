@@ -11,8 +11,9 @@ echo "Stopping Claude Token Ring..."
 launchctl unload "$PLIST_A" 2>/dev/null || true
 launchctl unload "$PLIST_B" 2>/dev/null || true
 
-# Kill any running instance
+# Kill any running instance (Python legacy or Swift app)
 pkill -f "claude_token_ring.py" 2>/dev/null || true
+pkill -x "ClaudeTokenRing" 2>/dev/null || true
 
 echo "Removing LaunchAgent..."
 rm -f "$PLIST_A" "$PLIST_B"
@@ -25,6 +26,7 @@ rm -f ~/.claude_token_ring_session.json
 rm -f ~/.claude_token_ring_config.json
 rm -f ~/.claude_token_ring_usage_log.jsonl
 rm -f ~/.claude_token_ring_log.jsonl
+rm -f ~/.claude_token_ring_ssk
 
 echo "Removing temp files..."
 rm -rf /tmp/claude_ring_icons
